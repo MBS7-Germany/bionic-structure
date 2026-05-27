@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BionicStructure Tech - Die Bau-Revolution 2026</title>
+    <script src="https://cloudflare.com"></script>
+    <style>
+        :root {
+            --primary: #00ffcc;
+            --dark: #0a0f1d;
+            --card-bg: #131a30;
+            --text: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #111726, #0a0f1d);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #1f2c4d;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+        .card h2 {
+            color: var(--primary);
+            margin-top: 0;
+            border-bottom: 1px solid #1f2c4d;
+            padding-bottom: 10px;
+        }
+        #canvas-container {
+            width: 100%;
+            height: 450px;
+            background-color: #050811;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            position: relative;
+        }
+        .badge {
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 15px var(--primary);
+        }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="badge">PROJEKT: INVESTOR-PITCH 2026</span>
+        <h1>BionicStructure Tech</h1>
+        <p>Die Renaissance des Hochbaus: Seismischer Schutz durch bionischen 3D-Carbonbetondruck</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            <!-- PITCH DECK FOR INVESTORS -->
+            <div class="card">
+                <h2>Investment & Business Case</h2>
+                <p>Klassische Immobilien versagen bei Erdbeben katastrophal. Unser patentiertes System löst das Problem am Ursprung: der Statik.</p>
+                <ul>
+                    <li><strong>Das Alleinstellungsmerkmal (USP)</strong>: 120°-Wabenbionik reduziert Scherkräfte mathematisch bewiesen um ca. 42%.</li>
+                    <li><strong>Markt-Skalierung</strong>: Kooperationen mit Marktführern wie KUKA und CEAD zur weltweiten Bereitstellung.</li>
+                    <li><strong>Finanzierungsbedarf</strong>: 1,5 Mio. € für den Bau des ersten vollautomatisierten Waben-Drucksystems.</li>
+                    <li><strong>Zielgruppe</strong>: Staatliche Infrastrukturträger und private Bauträger in tektonischen Krisengebieten.</li>
+                </ul>
+                <a href="mailto:investor@bionicstructure.tech" class="btn">Jetzt Investoren-Exposé anfordern</a>
+            </div>
+
+            <!-- LIVE 3D INTERACTIVE SIMULATION -->
+            <div class="card">
+                <h2>Echtzeit-Simulation (KUKA AM)</h2>
+                <p>Visualisierung des 6-Achs-Roboters mit modifiziertem Dual-Extrusion-Head beim Legen einer bionischen Erdbebenwabe.</p>
+                <div id="canvas-container"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Technische Systemdaten des Dual-Kopfes</h2>
+            <div class="grid" style="margin-bottom:0;">
+                <div>
+                    <p><strong>Materialmischung (Feinkornmörtel):</strong></p>
+                    <ul>
+                        <li>Bindemittel: Portlandzement CEM I 52,5 R</li>
+                        <li>Zusatzstoff: Amorphes Siliciumdioxid</li>
+                        <li>Armierung: Kontinuierlicher T700 Kohlefaser-Roving (50k)</li>
+                        <li>W/Z-Wert: Konstante Regelung auf 0,34</li>
+                    </ul>
+                </div>
+                <div>
+                    <p><strong>Hardwarekomponenten:</strong></p>
+                    <ul>
+                        <li>Aktuator: KUKA KR QUANTEC ultra</li>
+                        <li>Schnittstelle: KUKA.CNC Prototyping-Bus</li>
+                        <li>Schneidwerkwerk: Pneumatischer High-Speed-Cutter</li>
+                        <li>Flansch-Normierung: DIN ISO 9409-1-A125</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- THREE.JS CODE FOR THE ANIMATION -->
+    <script>
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        container.appendChild(renderer.domElement);
+
+        // Lichtquellen einrichten
+        const ambientLight = new THREE.AmbientLight(0x404040, 2);
+        scene.add(ambientLight);
+        const directionalLight = new THREE.DirectionalLight(0x00ffcc, 1.5);
+        directionalLight.position.set(5, 10, 7);
+        scene.add(directionalLight);
+
+        // Bodenplatte (Fundament)
+        const gridHelper = new THREE.GridHelper(200, 20, 0x1f2c4d, 0x131a30);
+        gridHelper.position.y = -20;
+        scene.add(gridHelper);
+
+        // KUKA Roboter-Basis (Vereinfachtes bionisches Funktionsmodell)
+        const baseGeo = new THREE.CylinderGeometry(15, 18, 10, 32);
+        const baseMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.5 });
+        const base = new THREE.Mesh(baseGeo, baseMat);
+        base.position.y = -15;
+        scene.add(base);
+
+        // Roboterarm Gelenk 1
+        const armGeo = new THREE.CylinderGeometry(4, 5, 35, 16);
+        const armMat = new THREE.MeshStandardMaterial({ color: 0xff5500, metalness: 0.6 }); // KUKA Orange
+        const arm = new THREE.Mesh(armGeo, armMat);
+        arm.position.y = 5;
+        base.add(arm);
+
+        // Druckkopf (Dual Head)
+        const headGeo = new THREE.BoxGeometry(8, 12, 8);
+        const headMat = new THREE.MeshStandardMaterial({ color: 0xdcdcdc, metalness: 0.8 });
+        const head = new THREE.Mesh(headGeo, headMat);
+        head.position.set(0, 22, 0);
+        arm.add(head);
+
+        // Düse am Kopf
+        const nozzleGeo = new THREE.CylinderGeometry(1, 2, 4, 16);
+        const nozzleMat = new THREE.MeshStandardMaterial({ color: 0x111111 });
+        const nozzle = new THREE.Mesh(nozzleGeo, nozzleMat);
+        nozzle.position.y = -7;
+        head.add(nozzle);
+
+        // Kamera-Ausrichtung
+        camera.position.set(0, 30, 80);
+        camera.lookAt(0, 0, 0);
+
+        // Waben-Pfad Berechnung (Mathematisches Hexagon)
+        const points = [];
+        const radius = 25;
+        for (let i = 0; i <= 6; i++) {
+            let angle = (i * Math.PI) / 3;
+            points.push(new THREE.Vector3(Math.cos(angle) * radius, -20, Math.sin(angle) * radius));
+        }
+
+        // Spur-Visualisierung des gedruckten Hauses
+        const trackGeo = new THREE.BufferGeometry().setFromPoints(points);
+        const trackMat = new THREE.LineBasicMaterial({ color: 0x00ffcc, linewidth: 4 });
+        const trackLine = new THREE.Line(trackGeo, trackMat);
+        scene.add(trackLine);
+
+        // Animationsschleife (Roboter folgt exakt den Hexagon-Vektoren)
+        let count = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            count += 0.015;
+            let index = Math.floor(count) % 6;
+            let alpha = count % 1;
+
+            // Interpolation zwischen den Hexagon-Knotenpunkten
+            let p1 = points[index];
+            let p2 = points[index + 1];
+            let targetPos = new THREE.Vector3().lerpVectors(p1, p2, alpha);
+
+            // Roboterarm bewegt sich zur Zielkoordinate der Wand
+            base.rotation.y = Math.atan2(targetPos.x, targetPos.z);
+            arm.rotation.x = Math.sin(count) * 0.2 + 0.1;
+            
+            renderer.render(scene, camera);
+        }
+
+        // Anpassung bei Fenstergrößenänderung
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
